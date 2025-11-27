@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>gxHo Break-Timer — NOAH345 💜 | เข้าสู่ระบบ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div style="max-width:980px;margin:22px auto;padding:18px;">
+    <div class="noah-brand">NOAH345 💜 — gxHo Break-Timer</div>
+
+    <main class="card" role="main" aria-labelledby="loginTitle">
+      <h1 id="loginTitle" style="margin-bottom:8px">เข้าสู่ระบบ (PIN)</h1>
+      <p class="muted">กรุณาเข้าสู่ระบบด้วย PIN ที่ตั้งไว้ หากยังไม่มีให้สร้าง PIN ใหม่ด้านล่างค่ะ</p>
+
+      <section style="margin-top:12px;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+        <div style="flex:1;min-width:260px;">
+          <label class="muted">PIN / Password</label><br>
+          <input id="pinLogin" type="password" placeholder="กรอก PIN ของคุณ" autocomplete="current-password" />
+        </div>
+        <div>
+          <button id="loginBtn" class="btn">เข้าสู่ระบบ</button>
+        </div>
+      </section>
+
+      <div class="section-note" style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div class="muted">ใช้ GitHub Gist Token กลาง (ตั้งค่าโดยผู้ดูแล)</div>
+            <div class="muted" style="margin-top:6px">ถ้าไม่มี token ระบบจะใช้ anonymous gist หรือ localStorage</div>
+          </div>
+          <div style="min-width:160px;text-align:right">
+            <button id="goIndex" class="btn ghost">ไปยังแอปหลัก</button>
+          </div>
+        </div>
+      </div>
+
+      <hr style="margin:18px 0;border:none;border-top:1px solid #f1f3f5">
+
+      <h2 style="font-size:16px;margin:0 0 8px">ยังไม่มี PIN? สร้าง PIN ใหม่</h2>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+        <input id="newPin" type="password" placeholder="ใส่ PIN ใหม่" autocomplete="new-password" />
+        <input id="confirmPin" type="password" placeholder="ยืนยัน PIN" autocomplete="new-password" />
+        <button id="createPinBtn" class="btn">สร้าง PIN</button>
+        <label style="display:flex;align-items:center;gap:6px;margin-left:8px" class="muted">
+          <input type="checkbox" id="backupCentralChk"> สำรองไปยัง Gist กลาง
+        </label>
+      </div>
+      <div class="muted" style="margin-bottom:12px">หากสำรอง จะเข้ารหัสด้วย PIN และอัปโหลดไปยัง Gist กลางที่ตั้งไว้ใน config.js</div>
+
+      <h2 style="font-size:16px;margin:0 0 8px">กู้คืน PIN ด้วย Recovery Code</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input id="recoveryInput" type="text" placeholder="วาง Recovery Code ที่ได้" style="width:520px" />
+        <button id="useRecoveryBtn" class="btn">ใช้ Recovery Code</button>
+      </div>
+
+      <div style="margin-top:16px" class="muted">หากต้องการความช่วยเหลือเพิ่มเติม กรุณาติดต่อผู้ดูแลระบบ</div>
+    </main>
+  </div>
+
+  <!-- load app.js and then page-specific login.js -->
+  <script src="app.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
